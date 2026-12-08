@@ -1,0 +1,15 @@
+{
+  "package_id": "com.plungarini.quietminute",
+  "name": "Quiet Minute",
+  "version": "0.0.0",
+  "edition": "202601",
+  "entrypoint": "index.html",
+  "description": "A recurring one-minute break and focus timer for Even Realities glasses.",
+  "author": "Pietro Lungarini",
+  "permissions": [],
+  "supported_languages": [
+    "en"
+  ],
+  "tagline": "One calm minute, taken together.",
+  "min_sdk_version": "0.0.14"
+}
