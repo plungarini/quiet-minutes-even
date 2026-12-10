@@ -1,0 +1,60 @@
+.qm-live {
+	background: #101410;
+	color: #8cf28c;
+}
+.qm-live .qm-dim,
+.qm-live__header {
+	color: #5da55d;
+	font-size: 13px;
+	text-align: center;
+}
+.qm-live .qm-secondary {
+	background: transparent;
+	color: #8cf28c;
+	border-color: #5da55d;
+}
+.qm-live .qm-secondary:active {
+	background: #1f3a22;
+}
+.qm-live button {
+	-webkit-tap-highlight-color: transparent;
+}
+.qm-live button:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 2px;
+}
+.qm-live .qm-tap {
+	background: #8cf28c;
+	color: #101410;
+}
+.qm-live .qm-tap:active {
+	background: #d6ffd6;
+}
+.qm-live .qm-tap:disabled {
+	opacity: 0.35;
+}
+.qm-live .qm-hold {
+	background: #1f3a22;
+	color: #8cf28c;
+	border: 1px solid #5da55d;
+	-webkit-touch-callout: none;
+	-webkit-user-select: none;
+	transition:
+		transform 80ms,
+		box-shadow 80ms;
+}
+/* The ring shows around a fingertip that covers the button itself. */
+.qm-live .qm-hold[data-held] {
+	background: #8cf28c;
+	color: #101410;
+	transform: scale(0.96);
+	box-shadow: 0 0 0 6px rgba(140, 242, 140, 0.45);
+}
+.qm-live__body {
+	min-height: 190px;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	text-align: center;
+	line-height: 1.55;
+}

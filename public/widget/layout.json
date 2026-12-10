@@ -1,0 +1,36 @@
+{
+	"card": {
+		"containerTotalNum": 10,
+		"textObject": [
+			{ "containerID": 1, "containerName": "nextLabel", "xPosition": 124, "yPosition": 26, "width": 216, "height": 28, "borderWidth": 0, "paddingLength": 0, "textColor": 2, "content": "" },
+			{ "containerID": 2, "containerName": "next", "xPosition": 124, "yPosition": 54, "width": 216, "height": 28, "borderWidth": 0, "paddingLength": 0, "content": "" },
+			{ "containerID": 3, "containerName": "streak", "xPosition": 124, "yPosition": 129, "width": 216, "height": 28, "borderWidth": 0, "paddingLength": 0, "content": "" },
+			{ "containerID": 4, "containerName": "streakNote", "xPosition": 124, "yPosition": 157, "width": 216, "height": 28, "borderWidth": 0, "paddingLength": 0, "textColor": 2, "content": "" },
+			{ "containerID": 5, "containerName": "prompt", "xPosition": 16, "yPosition": 244, "width": 324, "height": 28, "borderWidth": 0, "paddingLength": 0, "textColor": 2, "content": "" },
+			{ "containerID": 6, "containerName": "rule1", "xPosition": 16, "yPosition": 100, "width": 324, "height": 28, "borderWidth": 0, "paddingLength": 0, "textColor": 2, "content": "" },
+			{ "containerID": 7, "containerName": "rule2", "xPosition": 16, "yPosition": 218, "width": 324, "height": 28, "borderWidth": 0, "paddingLength": 0, "textColor": 2, "content": "" }
+		],
+		"imageObject": [
+			{ "containerID": 8, "containerName": "ring", "xPosition": 16, "yPosition": 4, "width": 100, "height": 100 },
+			{ "containerID": 9, "containerName": "plant", "xPosition": 16, "yPosition": 122, "width": 100, "height": 100 },
+			{ "containerID": 10, "containerName": "week", "xPosition": 124, "yPosition": 191, "width": 100, "height": 24 }
+		]
+	},
+	"expanded": {
+		"containerTotalNum": 10,
+		"textObject": [
+			{ "containerID": 1, "containerName": "nextLabel", "xPosition": 136, "yPosition": 76, "width": 130, "height": 28, "borderWidth": 0, "paddingLength": 0, "textColor": 2, "content": "" },
+			{ "containerID": 2, "containerName": "next", "xPosition": 136, "yPosition": 104, "width": 130, "height": 28, "borderWidth": 0, "paddingLength": 0, "content": "" },
+			{ "containerID": 3, "containerName": "streak", "xPosition": 384, "yPosition": 61, "width": 184, "height": 28, "borderWidth": 0, "paddingLength": 0, "content": "" },
+			{ "containerID": 4, "containerName": "streakNote", "xPosition": 384, "yPosition": 89, "width": 184, "height": 28, "borderWidth": 0, "paddingLength": 0, "textColor": 2, "content": "" },
+			{ "containerID": 5, "containerName": "promptWide", "xPosition": 18, "yPosition": 191, "width": 544, "height": 28, "borderWidth": 0, "paddingLength": 0, "content": "", "textColor": 2 },
+			{ "containerID": 6, "containerName": "rule1Wide", "xPosition": 18, "yPosition": 160, "width": 544, "height": 28, "borderWidth": 0, "paddingLength": 0, "textColor": 2, "content": "" },
+			{ "containerID": 7, "containerName": "rule2Wide", "xPosition": 18, "yPosition": 224, "width": 544, "height": 28, "borderWidth": 0, "paddingLength": 0, "textColor": 2, "content": "" }
+		],
+		"imageObject": [
+			{ "containerID": 8, "containerName": "ring", "xPosition": 24, "yPosition": 54, "width": 100, "height": 100 },
+			{ "containerID": 9, "containerName": "plant", "xPosition": 272, "yPosition": 54, "width": 100, "height": 100 },
+			{ "containerID": 10, "containerName": "week", "xPosition": 384, "yPosition": 123, "width": 100, "height": 24 }
+		]
+	}
+}

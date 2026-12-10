@@ -1,0 +1,78 @@
+@layer components {
+	.qm-title {
+		font-size: 17px;
+		letter-spacing: -0.17px;
+		margin-bottom: 4px;
+	}
+	.qm-dim {
+		font-size: 14px;
+		line-height: 1.45;
+		color: var(--color-text-dim);
+	}
+	.qm-hero {
+		font-size: 48px;
+		line-height: 1.1;
+		letter-spacing: -1.5px;
+		font-variant-numeric: tabular-nums;
+	}
+	.qm-stat {
+		font-size: 28px;
+		line-height: 1.2;
+		font-variant-numeric: tabular-nums;
+	}
+	.qm-share {
+		white-space: pre-line;
+		user-select: text;
+		-webkit-user-select: text;
+		background: var(--color-surface-light);
+		border-radius: 6px;
+		padding: 12px;
+		font-size: 15px;
+	}
+	.qm-spinner {
+		width: 32px;
+		height: 32px;
+		border-radius: 50%;
+		border: 3px solid var(--color-surface-lighter);
+		border-top-color: var(--color-accent);
+		animation: qm-spin 0.9s linear infinite;
+	}
+	.qm-chip {
+		height: 36px;
+		border-radius: 6px;
+		background: var(--color-surface);
+		color: var(--color-text);
+		border: 1px solid var(--color-text-dim);
+		font-size: 14px;
+		cursor: pointer;
+	}
+	.qm-chip--on {
+		background: var(--color-accent);
+		border-color: var(--color-accent);
+		color: var(--color-text-highlight);
+	}
+}
+
+@keyframes qm-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+
+/* Outside the layer so these win over the Button and Card utilities they are applied to. */
+.qm-secondary,
+.qm-secondary:hover {
+	background: var(--color-surface);
+	color: var(--color-text);
+	border: 1px solid var(--color-text-dim);
+}
+.qm-secondary:active {
+	background: var(--color-surface-lighter);
+}
+.qm-secondary:disabled {
+	opacity: 1;
+	background: var(--color-surface-light);
+	color: #a8a8a8;
+	border: 1px dashed #c8c8c8;
+}
