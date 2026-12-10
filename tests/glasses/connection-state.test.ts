@@ -11,11 +11,11 @@ describe('connection state', () => {
 		c.tick();
 		let v = buildView(c);
 		expect(v.header).not.toContain('offline');
-		expect(v.body).toContain('Starts together');
+		expect(v.footer).toContain('everyone together');
 		(room as { status: string }).status = 'offline';
 		v = buildView(c);
 		expect(v.header).toContain('offline');
-		expect(v.body).toContain('on your own');
+		expect(v.footer).toContain('On your own');
 	});
 
 	describe('room client', () => {
