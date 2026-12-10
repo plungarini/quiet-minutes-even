@@ -1,11 +1,9 @@
-import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import App from './App';
-import './app.css';
-import './glasses-main';
+import { startApp } from './app';
+import './phone/styles/app.css';
+import App from './phone/shell/App';
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+// Started once, outside React, so the glasses never get a second page.
+const start = startApp();
+
+createRoot(document.getElementById('root')!).render(<App start={start} />);
