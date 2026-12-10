@@ -12,6 +12,7 @@ export function createWidgetMirror(storage: QueueStorage, tz: () => number): (sa
 			'qm.streak': String(streak?.streak ?? 0),
 			'qm.afterMiss': String(streak?.afterMiss ?? 0),
 			'qm.lastDay': streak?.lastDay ?? 'none',
+			'qm.days': [...saved.days].sort().slice(-7).join(',') || 'none',
 			'qm.reminders': saved.settings.reminders.join(',') || 'none',
 		};
 		for (const [key, value] of Object.entries(values)) {
