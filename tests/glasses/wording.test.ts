@@ -10,13 +10,13 @@ describe('round two wording', () => {
 		const { c, room } = setup(HOUR_MS - 59_000, { ...freshData(), handledSlot: 0 });
 		c.tick();
 		expect(buildView(c).body).toContain('Tap when ready');
-		expect(buildView(c).body).toContain('Starts together');
+		expect(buildView(c).footer).toContain('everyone together');
 		room.count = null;
 		const v = buildView(c);
 		expect(v.header).toContain('offline');
-		expect(v.body).toContain('on your own');
+		expect(v.footer).toContain('On your own');
 		c.input('tap');
-		expect(buildView(c).body).toContain('● ready');
+		expect(buildView(c).body).toContain('Ready');
 	});
 
 	it('home counts seconds under a minute', () => {

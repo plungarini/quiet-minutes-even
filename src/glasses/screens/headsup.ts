@@ -12,17 +12,17 @@ export function headsUpView({ c, s, now, tz, header, footer }: Page): PageView {
 	// Only a failed connection means the minute runs on its own; while connecting, say nothing about it.
 	const offline = c.connection() === 'offline';
 	return {
-		frame: 'quiet',
+		frame: 'framed',
 		menu: c.canChangeGame() ? 'headsup' : 'headsupSolo',
 		header: header(offline ? 'offline' : 'quiet minutes'),
 		body: lines([
-			`${offline ? 'Minute' : 'Shared minute'} in ${wait}`,
-			offline ? `Starts at ${at}, on your own` : `Starts together at ${at}`,
+			`Starts in ${wait}`,
+			'',
 			game.name,
 			game.tagline,
 			'',
-			headsUp.ready ? `● ready  ·  starts at ${at}` : 'Tap when ready',
+			headsUp.ready ? '●  Ready' : '[ Tap when ready ]',
 		]),
-		footer: footer(''),
+		footer: footer(offline ? `On your own at ${at}` : `Shared minute at ${at}  ·  everyone together`),
 	};
 }
