@@ -4,16 +4,20 @@
 	"version": "0.0.0",
 	"edition": "202601",
 	"entrypoint": "index.html",
-	"description": "A one-minute reset on the hour, taken together. Six short mindfulness games rotate so every minute feels different, with a focus mode, streaks, a Dashboard widget and gentle reminders.",
+	"description": "A one-minute reset on the hour, taken together. Short mindfulness games rotate so every minute feels different, with a focus mode, streaks, a Dashboard widget and gentle reminders.",
 	"author": "Pietro Lungarini",
 	"permissions": [
 		{
 			"name": "network",
 			"desc": "Syncs the shared minute, counts who joins, and powers the widget and reminders.",
-			"whitelist": ["https://quiet-minutes-even.plungarini.workers.dev", "wss://quiet-minutes-even.plungarini.workers.dev"]
+			"whitelist": [
+				"https://quiet-minutes-even.plungarini.workers.dev",
+				"wss://quiet-minutes-even.plungarini.workers.dev"
+			]
 		}
 	],
 	"supported_languages": ["en"],
 	"tagline": "One calm minute, taken together.",
+	"min_app_version": "2.5.0",
 	"min_sdk_version": "0.0.16"
 }
