@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { dueNotification, liveStreak, parseHours, parseTz, widgetText } from '../../server/lib/glance';
+import { dueNotification, liveStreak, parseHours, parseTz, widgetData } from '../../server/lib/glance';
 import app, { SlotRoom } from '../../server/index';
 import { computeStreak, widgetStreak } from '../../server/shared/streak';
 import { shiftDay } from '../../server/shared/time';
@@ -17,13 +17,12 @@ vi.mock('cloudflare:workers', () => ({
 vi.stubGlobal('WebSocketRequestResponsePair', class { constructor(public request: string, public response: string) {} });
 
 const now = Date.parse('2026-12-08T11:58:00Z');
-const totals = { minutes24h: 12, people24h: 5, minutes7d: 40 };
 
 describe('widget text', () => {
 	it('shows local time, a live streak and reminders within the byte budget', () => {
-		const text = widgetText(new URLSearchParams('tz=60&streak=4&afterMiss=4&lastDay=2026-12-07&reminders=9,13,17'), totals, now);
-		expect(text).toEqual({ next: 'Shared minute 13:00', streak: 'Streak 4 days', community: '12 minutes in the last 24 h', reminders: 'Reminders 09:00  13:00  17:00' });
-		for (const value of Object.values(text)) expect(Buffer.byteLength(value)).toBeLessThanOrEqual(512);
+		const text = widgetData(new URLSearchParams('tz=60&streak=4&afterMiss=4&lastDay=2026-12-07'), now);
+		expect(text).toMatchObject({ nextLabel: 'Next minute', next: '13:00', streak: '4-day streak', streakNote: 'Today is open' });
+		for (const [key, value] of Object.entries(text)) if (!['ring', 'plant', 'week'].includes(key)) expect(Buffer.byteLength(value)).toBeLessThanOrEqual(512);
 	});
 	it('drops a streak that has lapsed', () => {
 		expect(liveStreak(4, 3, '2026-12-07', '2026-12-08')).toBe(4);
@@ -48,20 +47,16 @@ describe('widget text', () => {
 		expect(widgetStreak(days)).toEqual({ lastDay: '2026-12-06', streak: 5, afterMiss: 2 });
 		expect(widgetStreak([])).toBeNull();
 	});
-	it('summarises a long reminder list so it stays on one line', () => {
-		expect(widgetText(new URLSearchParams('reminders=8,9,10,11,12'), totals, now).reminders).toBe('5 reminders a day');
-	});
 	it('ignores an impossible date or a non-finite number instead of failing', () => {
 		expect(liveStreak(4, 3, '2026-99-99', '2026-12-08')).toBe(0);
 		expect(liveStreak(4, 3, '2026-02-31', '2026-03-01')).toBe(0);
 		expect(liveStreak(Infinity, 3, '2026-12-07', '2026-12-08')).toBe(0);
-		expect(widgetText(new URLSearchParams('lastDay=2026-99-99&streak=4&afterMiss=4'), totals, now).streak).toBe('Start a streak today');
-		expect(widgetText(new URLSearchParams('lastDay=2026-12-07&streak=Infinity&afterMiss=Infinity'), totals, now).streak).toBe('Start a streak today');
+		expect(widgetData(new URLSearchParams('lastDay=2026-99-99&streak=4&afterMiss=4'), now).streak).toBe('No streak yet');
+		expect(widgetData(new URLSearchParams('lastDay=2026-12-07&streak=Infinity&afterMiss=Infinity'), now).streak).toBe('No streak yet');
 	});
 	it('ignores junk parameters', () => {
 		expect(parseTz('9999')).toBe(0);
 		expect(parseHours('9,abc,31,13')).toEqual([9, 13]);
-		expect(widgetText(new URLSearchParams(), { ...totals, minutes24h: 0 }, now).community).toBe('No minutes yet. Be the first.');
 	});
 });
 
