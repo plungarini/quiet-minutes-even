@@ -1,7 +1,7 @@
 {
 	"package_id": "com.plungarini.quietminutes",
 	"name": "Quiet Minutes",
-	"version": "0.1.0",
+	"version": "1.0.0",
 	"edition": "202601",
 	"entrypoint": "index.html",
 	"description": "A one-minute reset on the hour, taken together. Short mindfulness games rotate so every minute feels different, with a focus mode, streaks, a Dashboard widget and gentle reminders.",

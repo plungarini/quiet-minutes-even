@@ -13,12 +13,9 @@ export function BottomNav({ activeId, onNavigate }: { activeId: string; onNaviga
 						aria-label={label}
 						aria-current={active ? 'page' : undefined}
 						onClick={() => onNavigate(id)}
-						className={`flex flex-1 flex-col items-center justify-center gap-0.5 py-2 cursor-pointer transition-colors ${active ? 'text-accent' : 'text-text-dim'}`}
+						className={`flex flex-1 items-center justify-center py-3 cursor-pointer transition-colors ${active ? 'text-accent' : 'text-text-dim'}`}
 					>
 						<TabIcon width={28} height={28} />
-						<span className="text-[11px] leading-none" aria-hidden="true">
-							{label}
-						</span>
 					</button>
 				);
 			})}
