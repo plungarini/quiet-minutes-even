@@ -1,5 +1,5 @@
 import { Hono } from 'hono';
-import { dueNotification, inNotifyWindow, parseHours, parseTz, widgetText } from '../lib/glance';
+import { dueNotification, inNotifyWindow, parseHours, parseTz, widgetData } from '../lib/glance';
 import { WIDGET_PER_WINDOW, WIDGET_WINDOW_MS } from '../lib/limits';
 import { overLimit } from '../lib/ratelimit';
 import type { Env } from '../types';
@@ -17,7 +17,7 @@ widgetRoutes.get('/widget', async (c) => {
 	if (rid && RECIPIENT_PATTERN.test(rid)) {
 		await stats(c.env).saveRecipient(rid, { tz: parseTz(params.get('tz')), reminders: parseHours(params.get('reminders')) });
 	}
-	return c.json(widgetText(params, await stats(c.env).totals(Date.now()), Date.now()));
+	return c.json(widgetData(params, Date.now()));
 });
 
 widgetRoutes.post('/notifications', async (c) => {

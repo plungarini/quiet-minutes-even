@@ -1,7 +1,6 @@
 /** Text for the Dashboard widget and glasses notifications. Pure, so it is unit tested. */
-import { plural } from '../shared/copy';
-import type { Totals } from '../shared/protocol';
-import { MINUTE_MS, clockText, dayKey, localHour, nextSlotStart, shiftDay, slotOf } from '../shared/time';
+import { HOUR_MS, MINUTE_MS, clockText, dayKey, localHour, nextSlotStart, shiftDay, slotOf, slotStart } from '../shared/time';
+import { centered, drawPlant, drawRing, drawWeek, encodeBmp, plantStage, promptFor } from './widget';
 
 export const NOTIFY_BEFORE_MS = 3 * MINUTE_MS;
 
@@ -27,22 +26,41 @@ export function liveStreak(saved: number, afterMiss: number, lastDay: string, to
 	return value > 0 ? Math.floor(value) : 0;
 }
 
-/** One widget line: past four hours the list would not fit, so only count them. */
-function reminderLine(hours: number[]): string {
-	if (!hours.length) return 'Reminders off';
-	if (hours.length > 4) return `${hours.length} reminders a day`;
-	return `Reminders ${[...hours].sort((a, b) => a - b).map((h) => `${String(h).padStart(2, '0')}:00`).join('  ')}`;
+const parseDays = (value: string | null): string[] => (value ?? '').split(',').filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).slice(0, 14);
+
+/** Thin rules of 20 px `─`: 16 fill the card, 27 the expanded view (its own container names). One line, so nothing wraps or scrolls. */
+const RULE = '─'.repeat(16);
+const RULE_WIDE = '─'.repeat(27);
+const CARD_RULE_PX = 320;
+const WIDE_RULE_PX = 540;
+
+function streakText(streak: number, taken: boolean, droop: boolean): { streak: string; streakNote: string } {
+	if (!streak) return { streak: 'No streak yet', streakNote: 'Start one today' };
+	return { streak: `${streak}-day streak`, streakNote: taken ? 'Today is done' : droop ? 'Pick it back up today' : 'Today is open' };
 }
 
-export function widgetText(params: URLSearchParams, totals: Totals, now: number) {
+export function widgetData(params: URLSearchParams, now: number) {
 	const tz = parseTz(params.get('tz'));
-	const streak = liveStreak(Number(params.get('streak')), Number(params.get('afterMiss')), params.get('lastDay') ?? '', dayKey(now, tz));
-	const hours = parseHours(params.get('reminders'));
+	const today = dayKey(now, tz);
+	const lastDay = params.get('lastDay') ?? '';
+	const streak = liveStreak(Number(params.get('streak')), Number(params.get('afterMiss')), lastDay, today);
+	const taken = lastDay === today;
+	const droop = streak > 0 && today === shiftDay(lastDay, 2);
+	const days = new Set(parseDays(params.get('days')));
+	const week = Array.from({ length: 7 }, (_, i) => days.has(shiftDay(today, i - 6)));
+	const sinceSlot = now - slotStart(now);
+	const live = sinceSlot < MINUTE_MS;
 	return {
-		next: `Shared minute ${clockText(nextSlotStart(now), tz)}`,
-		streak: streak ? `Streak ${plural(streak, 'day')}` : 'Start a streak today',
-		community: totals.minutes24h ? `${plural(totals.minutes24h, 'minute')} in the last 24 h` : 'No minutes yet. Be the first.',
-		reminders: reminderLine(hours),
+		nextLabel: live ? 'Shared minute' : 'Next minute',
+		next: live ? 'Now' : clockText(nextSlotStart(now), tz),
+		...streakText(streak, taken, droop),
+		prompt: centered(promptFor(slotOf(now)), CARD_RULE_PX),
+		promptWide: centered(promptFor(slotOf(now)), WIDE_RULE_PX),
+		rule: RULE,
+		ruleWide: RULE_WIDE,
+		ring: encodeBmp(drawRing(sinceSlot / HOUR_MS)),
+		plant: encodeBmp(drawPlant({ stage: plantStage(streak), droop })),
+		week: encodeBmp(drawWeek(week, !taken)),
 	};
 }
 
