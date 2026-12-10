@@ -1,0 +1,43 @@
+{
+	"layout": "layout.json",
+	"config": {
+		"tz": { "type": "string", "source": { "localStorage": "qm.tz" }, "required": false },
+		"streak": { "type": "string", "source": { "localStorage": "qm.streak" }, "required": false },
+		"afterMiss": { "type": "string", "source": { "localStorage": "qm.afterMiss" }, "required": false },
+		"lastDay": { "type": "string", "source": { "localStorage": "qm.lastDay" }, "required": false },
+		"reminders": { "type": "string", "source": { "localStorage": "qm.reminders" }, "required": false }
+	},
+	"interval": { "seconds": 300 },
+	"data": {
+		"interval": 300,
+		"endpoint": "https://quiet-minutes-even.plungarini.workers.dev/widget",
+		"request": {
+			"method": "GET",
+			"url": "https://quiet-minutes-even.plungarini.workers.dev/widget",
+			"query": {
+				"tz": { "from": "config.tz" },
+				"streak": { "from": "config.streak" },
+				"afterMiss": { "from": "config.afterMiss" },
+				"lastDay": { "from": "config.lastDay" },
+				"reminders": { "from": "config.reminders" }
+			}
+		},
+		"responseMap": { "next": "$.next", "streak": "$.streak", "community": "$.community", "reminders": "$.reminders" }
+	},
+	"notify": { "interval": 120, "endpoint": "https://quiet-minutes-even.plungarini.workers.dev/notifications" },
+	"defaultData": {
+		"config": { "tz": "0", "streak": "3", "afterMiss": "3", "lastDay": "2026-12-07", "reminders": "9,13,17" },
+		"response": {
+			"next": "Shared minute 14:00",
+			"streak": "Streak 3 days",
+			"community": "A minute for everyone",
+			"reminders": "Reminders 09:00 13:00 17:00"
+		}
+	},
+	"bindings": {
+		"next": { "from": "data.next" },
+		"streak": { "from": "data.streak" },
+		"community": { "from": "data.community" },
+		"reminders": { "from": "data.reminders" }
+	}
+}
