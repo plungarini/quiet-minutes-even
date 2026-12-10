@@ -15,3 +15,6 @@ Thumbs.db
 *.log
 # Local-only artifacts (plans, research, reports)
 .docs/
+.wrangler/
+.dev.vars
+.claude/
