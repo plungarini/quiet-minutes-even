@@ -9,6 +9,7 @@ const leavers = Math.floor(clients / 10);
 let received = 0;
 let failed = 0;
 const last = new Map();
+const tokens = new Map();
 const sockets = [];
 const started = Date.now();
 // Connect in waves, as real wearers arrive over a minute rather than in one instant.
@@ -18,7 +19,9 @@ const connect = (i) => {
 	sockets[i] = ws;
 	ws.onmessage = (e) => {
 		received += 1;
-		last.set(i, JSON.parse(e.data).n);
+		const m = JSON.parse(e.data);
+		if (m.type === 'token') tokens.set(i, m.token);
+		else last.set(i, m.n);
 	};
 	return new Promise((resolve) => {
 		ws.onopen = resolve;
@@ -34,7 +37,7 @@ for (let from = 0; from < clients; from += WAVE) {
 const connectMs = Date.now() - started;
 await new Promise((r) => setTimeout(r, 7_000));
 const afterJoin = [...last.values()].filter((n) => n === clients).length;
-for (let i = 0; i < leavers; i++) sockets[i].send(JSON.stringify({ type: 'leave' }));
+for (let i = 0; i < leavers; i++) sockets[i].send(JSON.stringify({ type: 'leave', token: tokens.get(i) }));
 await new Promise((r) => setTimeout(r, 7_000));
 const afterLeave = [...last.entries()].filter(([i, n]) => i >= leavers && n === clients - leavers).length;
 
